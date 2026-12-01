@@ -1,4 +1,4 @@
-import "day_1_input.txt" as input : Str
+import "input.txt" as input : Str
 
 main! = |_args| {
 	sorted_ids = input
