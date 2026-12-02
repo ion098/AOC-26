@@ -14,19 +14,26 @@ input_iter = input
 		}
 	})
 
-answer = input_iter
-	.fold((0, 0), |(last_cmd, dist), cmd| {
+get_cmd_distance: Iter(I64) -> I64
+get_cmd_distance = |cmd_iter| {
+	cmd_iter.fold((0, 0), |(last_cmd, dist), cmd| {
 		move = if last_cmd == cmd {
 			6
 		} else {
 			(cmd - last_cmd).mod_by(6)
 		}
-		dbg (move)
+		# dbg (move)
 		(cmd, dist + move)
 	})
 	.1
+}
+
+result_part_1 = get_cmd_distance(input_iter)
+
+result_part_2 = get_cmd_distance(List.from_iter(input_iter).sort_by_reversed(|cmd| (cmd - 1).mod_by(6)).iter())
 
 main! = |_args| {
-	echo!("Answer is ${answer.to_str()}\n")
+	echo!("Part 1: ${result_part_1.to_str()}\n")
+	echo!("Part 2: ${result_part_2.to_str()}\n")
 	Ok({})
 }
